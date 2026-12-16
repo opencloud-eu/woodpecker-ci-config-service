@@ -110,6 +110,7 @@ func (p StarlarkConverter) Convert(f File, env Environment) ([]File, error) {
 					"name":     starlark.String(env.Repo.Name),
 					"fullName": starlark.String(env.Repo.FullName),
 					"branch":   starlark.String(env.Repo.Branch),
+					"private":  starlark.Bool(env.Repo.IsSCMPrivate),
 				}),
 				"build": starlarkstruct.FromStringDict(starlark.String("build"), starlark.StringDict{
 					"event":   starlark.String(env.Pipeline.Event),
