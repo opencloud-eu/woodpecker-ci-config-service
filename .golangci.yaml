@@ -1,81 +1,98 @@
-linters-settings:
-  gomoddirectives:
-    replace-allow-list:
-      - go.woodpecker-ci.org/woodpecker/v3
-  gofmt:
-    simplify: true
-    rewrite-rules:
-      - pattern: interface{}
-        replacement: any
-  misspell:
-    locale: US
-  gofumpt:
-    extra-rules: true
-  forbidigo:
-    forbid:
-      - context\.WithCancel$
-      - ^print.*$
-      - panic
-      - ^log.Fatal().*$
-  errorlint:
-    errorf-multi: true
-  gci:
-    custom-order: true
-    sections:
-      - standard
-      - default
-      - prefix(github.com/opencloud-eu/woodpecker-ci-config-service)
-  godot:
-    scope: toplevel
-    period: true
-
-linters:
-  disable-all: true
-  enable:
-    - bidichk
-    - errcheck
-    - gofmt
-    - gosimple
-    - goimports
-    - govet
-    - ineffassign
-    - misspell
-    - revive
-    - staticcheck
-    - typecheck
-    - unused
-    - gofumpt
-    - errorlint
-    - forbidigo
-    - zerologlint
-    - asciicheck
-    - bodyclose
-    - dogsled
-    - durationcheck
-    - errchkjson
-    - goheader
-    - gomoddirectives
-    - gomodguard
-    - goprintffuncname
-    - importas
-    - makezero
-    - rowserrcheck
-    - sqlclosecheck
-    - usetesting
-    - unconvert
-    - unparam
-    - wastedassign
-    - whitespace
-    - gocritic
-    - nolintlint
-    - stylecheck
-    - contextcheck
-    - forcetypeassert
-    - gci
-    - mnd
-    - godot
-
+version: "2"
 run:
-  timeout: 15m
   build-tags:
     - test
+linters:
+  default: none
+  enable:
+    - asciicheck
+    - bidichk
+    - bodyclose
+    - contextcheck
+    - dogsled
+    - durationcheck
+    - errcheck
+    - errchkjson
+    - errorlint
+    - forbidigo
+    - forcetypeassert
+    - gocritic
+    - godot
+    - goheader
+    - gomoddirectives
+    - gomodguard_v2
+    - goprintffuncname
+    - govet
+    - importas
+    - ineffassign
+    - makezero
+    - misspell
+    - mnd
+    - nolintlint
+    - revive
+    - rowserrcheck
+    - sqlclosecheck
+    - staticcheck
+    - unconvert
+    - unparam
+    - unused
+    - usetesting
+    - wastedassign
+    - whitespace
+    - zerologlint
+  settings:
+    errorlint:
+      errorf-multi: true
+    forbidigo:
+      forbid:
+        - pattern: context\.WithCancel$
+        - pattern: ^print.*$
+        - pattern: panic
+        - pattern: ^log.Fatal().*$
+    godot:
+      scope: toplevel
+      period: true
+    gomoddirectives:
+      replace-allow-list:
+        - go.woodpecker-ci.org/woodpecker/v3
+    misspell:
+      locale: US
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+formatters:
+  enable:
+    - gci
+    - gofmt
+    - gofumpt
+    - goimports
+  settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - prefix(github.com/opencloud-eu/woodpecker-ci-config-service)
+      custom-order: true
+    gofmt:
+      simplify: true
+      rewrite-rules:
+        - pattern: interface{}
+          replacement: any
+    gofumpt:
+      extra:
+        group-params: true
+        clothe-returns: true
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
