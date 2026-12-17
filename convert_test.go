@@ -70,16 +70,17 @@ func TestStarlarkConverter_Convert(t *testing.T) {
 	})
 
 	t.Run("converts the environment", func(t *testing.T) {
-		files, err := c.Convert(wccs.File{Data: environmentStar}, wccs.Environment{Repo: model.Repo{Name: "testing"}, Pipeline: model.Pipeline{Title: "tests"}})
+		files, err := c.Convert(wccs.File{Data: environmentStar}, wccs.Environment{Repo: model.Repo{Name: "testing", IsSCMPrivate: true}, Pipeline: model.Pipeline{Title: "tests"}})
 		assert.Nil(t, err)
 		assert.Len(t, files, 1)
 		file := files[0]
 		data := struct {
-			Name  string
-			Title string
-			False bool
-			True  bool
-			None  []any
+			Name    string
+			Title   string
+			Private bool
+			False   bool
+			True    bool
+			None    []any
 		}{}
 		assert.Nil(t, yaml.Unmarshal([]byte(file.Data), &data))
 
@@ -89,6 +90,10 @@ func TestStarlarkConverter_Convert(t *testing.T) {
 
 		t.Run("keeps other fields", func(t *testing.T) {
 			assert.Equal(t, "tests", data.Title)
+		})
+
+		t.Run("exposes the visibility of the repository", func(t *testing.T) {
+			assert.True(t, data.Private)
 		})
 
 		t.Run("replaces keywords", func(t *testing.T) {
